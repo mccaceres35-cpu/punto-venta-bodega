@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Historial de ventas del día y resumen de caja de BodegaRápida POS.">
+    <title>Ventas · BodegaRápida</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html">
+            <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+                <rect width="28" height="28" rx="6" fill="#c84b31"></rect>
+                <rect x="5" y="7" width="3" height="14" fill="#ffffff"></rect>
+                <rect x="10" y="7" width="2" height="14" fill="#ffffff"></rect>
+                <rect x="14" y="7" width="4" height="14" fill="#ffffff"></rect>
+                <rect x="20" y="7" width="3" height="14" fill="#ffffff"></rect>
+            </svg>
+            <span>BodegaRápida POS</span>
+        </a>
+        <nav class="nav" aria-label="Navegación principal">
+            <a href="index.html">Caja</a>
+            <a href="inventario.html">Inventario</a>
+            <a href="ventas.html" aria-current="page">Ventas</a>
+        </nav>
+    </header>
+
+    <main class="page-wrap">
+        <h1 style="margin-bottom: 14px;">Resumen de caja del día</h1>
+        <section class="kpi-grid" aria-label="Indicadores del día">
+            <article class="kpi">
+                <div class="kpi-label">Total facturado</div>
+                <div id="kpi-total" class="kpi-value">$0.00</div>
+            </article>
+            <article class="kpi">
+                <div class="kpi-label">Tickets emitidos</div>
+                <div id="kpi-count" class="kpi-value">0</div>
+            </article>
+            <article class="kpi">
+                <div class="kpi-label">Ticket promedio</div>
+                <div id="kpi-avg" class="kpi-value">$0.00</div>
+            </article>
+        </section>
+
+        <section class="panel">
+            <h2 style="margin-bottom: 12px;">Historial de tickets</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket</th>
+                            <th>Hora</th>
+                            <th>Método</th>
+                            <th>Detalle</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sales-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js" defer></script>
+</body>
+
+</html>

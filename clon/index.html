@@ -1,19 +1,74 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recreación · Inicio</title>
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <header>
-      <!-- Tu marca, no la del sitio original -->
-    </header>
-    <main>
-      <!-- Pantalla 1 de 3 -->
-    </main>
-    <footer></footer>
-    <script src="./main.js"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="BodegaRápida POS: caja registradora táctil con escaneo de código de barras y tabla hash en memoria.">
+  <title>Caja POS · BodegaRápida</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <rect width="28" height="28" rx="6" fill="#c84b31"></rect>
+        <rect x="5" y="7" width="3" height="14" fill="#ffffff"></rect>
+        <rect x="10" y="7" width="2" height="14" fill="#ffffff"></rect>
+        <rect x="14" y="7" width="4" height="14" fill="#ffffff"></rect>
+        <rect x="20" y="7" width="3" height="14" fill="#ffffff"></rect>
+      </svg>
+      <span>BodegaRápida POS</span>
+    </a>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="index.html" aria-current="page">Caja</a>
+      <a href="inventario.html">Inventario</a>
+      <a href="ventas.html">Ventas</a>
+    </nav>
+  </header>
+
+  <main class="pos-layout">
+    <section class="panel" aria-label="Escáner y productos">
+      <div class="scanner-bar">
+        <label for="barcode-input" class="mono" style="position:absolute;left:-9999px;">Código de barras</label>
+        <input id="barcode-input" class="input" type="text" placeholder="Escanea o escribe EAN-13 (ej. 7591001001012)">
+        <button id="btn-scan" class="btn" type="button">Buscar</button>
+        <button id="btn-demo-scan" class="btn btn-accent" type="button">Simular cámara</button>
+      </div>
+
+      <div id="hash-status" class="status-pill" role="status">
+        Tabla hash cargada en memoria: 12 códigos listos (lookup O(1)).
+      </div>
+
+      <div id="pos-chips" class="chips" aria-label="Filtrar por categoría">
+        <button type="button" class="chip active" data-cat="Todas">Todas</button>
+        <button type="button" class="chip" data-cat="Víveres">Víveres</button>
+        <button type="button" class="chip" data-cat="Bebidas">Bebidas</button>
+        <button type="button" class="chip" data-cat="Lácteos">Lácteos</button>
+        <button type="button" class="chip" data-cat="Limpieza">Limpieza</button>
+        <button type="button" class="chip" data-cat="Snacks">Snacks</button>
+      </div>
+
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <aside class="panel ticket" aria-label="Ticket en vivo">
+      <div class="ticket-head">
+        <h1>Ticket actual</h1>
+        <button id="btn-clear" class="btn btn-ghost" type="button">Limpiar</button>
+      </div>
+      <ul id="ticket-list" class="ticket-list"></ul>
+      <div class="ticket-total">
+        <span>TOTAL</span>
+        <span id="ticket-total">$0.00</span>
+      </div>
+      <button id="btn-checkout" class="btn btn-accent" type="button">Cobrar ticket</button>
+    </aside>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+
 </html>
