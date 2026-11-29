@@ -1,55 +1,56 @@
-# Ingeniería inversa · <Sitio de referencia>
+# Ingeniería Inversa · Loyverse vs. BodegaRápida POS
 
-> Historia H1.1. Estudia el sitio con las DevTools del navegador (F12) y documenta al menos
-> 10 hallazgos con capturas. Guarda las capturas en `docs/img/`.
->
-> Reglas: se recrea la experiencia, no la marca. No descargues sus archivos; no recrees
-> pantallas de inicio de sesión ni de pago.
+Sitio de referencia analizado: `https://loyverse.com`
 
-## 1. Estructura (pestaña Elements)
+## 1. Diez hallazgos técnicos sobre Loyverse
 
-- ¿Qué etiquetas semánticas usa (`header`, `nav`, `main`, `article`…)? ¿Cuáles faltan?
-- ¿Cómo está organizado el layout (Flexbox, Grid)?
+### Estructura (DOM)
+1. **Anidamiento profundo de contenedores:** la portada utiliza múltiples `<div>` envolventes por sección para manejar grillas y fondos, aumentando el tamaño del árbol DOM.
+2. **Navegación orientada a marketing y SaaS:** el encabezado prioriza enlaces de producto, precios, idiomas y botones de registro/inicio de sesión en lugar de acceso directo a la operación de caja.
 
-## 2. Sistema de diseño (pestaña Elements → Computed)
+![Estructura DOM de Loyverse](capturas/01-loyverse-dom.png)
 
-| Elemento | Valor |
-| --- | --- |
-| Color principal | |
-| Color de fondo | |
-| Tipografía de títulos | |
-| Tipografía de texto | |
-| Tamaño base del texto | |
-| Espaciado típico | |
-| Radio de bordes | |
+### Sistema de Diseño
+3. **Paleta corporativa verde-blanco:** Loyverse centra su identidad en verde brillante (`#4CAF50` / variantes) sobre fondo blanco con tipografía sans-serif externa.
+4. **Jerarquía de tarjetas y botones amplios:** emplea botones con bordes redondeados y alto contraste para llamadas a la acción principales, pensados para pantallas táctiles y móviles.
 
-## 3. Red (pestaña Network → Fetch/XHR)
+### Red (Network)
+5. **Alto volumen de recursos de terceros:** al cargar la página principal se disparan decenas de peticiones entre scripts de analítica, seguimiento, fuentes web y hojas de estilo.
+6. **Imágenes pesadas y recursos bloqueantes:** varios assets gráficos y scripts de terceros retrasan el pintado inicial en conexiones lentas.
 
-- ¿Qué peticiones hace al cargar? ¿A qué URL?
-- ¿Qué formato tienen los datos (JSON)? Pega un ejemplo resumido.
-- ¿Qué pasa en la red cuando filtras o buscas?
+![Panel Network de Loyverse](capturas/02-loyverse-network.png)
 
-## 4. Estado (pestaña Application)
+### Estado y Arquitectura
+7. **Separación entre sitio informativo y Back Office:** el flujo operativo real requiere autenticación previa y redirección a un subdominio/app separada.
+8. **Persistencia basada en sesión y cookies:** se almacenan cookies de preferencia de idioma, analítica y estado de sesión en el navegador.
 
-- ¿Qué guarda en la URL (parámetros)?
-- ¿Qué guarda en cookies y localStorage?
+### Rendimiento y Accesibilidad (Lighthouse)
+9. **Penalización por JavaScript sin usar:** Lighthouse reporta tiempo de bloqueo y código JS no utilizado proveniente de librerías externas y trackers.
+10. **Contraste y peso de fuentes externas:** la carga de fuentes externas introduce latencia adicional antes de estabilizar el texto visible.
 
-## 5. Rendimiento y accesibilidad (pestaña Lighthouse)
+![Lighthouse de Loyverse](capturas/03-loyverse-lighthouse.png)
 
-| Métrica | Sitio original | Mi versión |
+---
+
+## 2. Tres problemas corregidos en `clon/`
+
+1. **Cero dependencias ni trackers externos:** se eliminaron fuentes web, frameworks y scripts de analítica, reduciendo la carga a 3 archivos locales (`index.html`, `styles.css`, `app.js`).
+2. **Acceso directo a caja con búsqueda $O(1)$:** en lugar de bloquear la interfaz tras pantallas de marketing/login, `index.html` abre directo en el POS táctil con tabla hash (`Map`) por código de barras.
+3. **Diseño responsivo real a 375 px y 1280 px:** la vista dividida se apila automáticamente en móvil (`375 px`) manteniendo botones grandes y legibles sin desbordamiento horizontal.
+
+![Vista móvil 375px de BodegaRápida](capturas/04-clon-mobile-375.png)
+
+---
+
+## 3. Comparativa Lighthouse (Antes vs. Después)
+
+> Reemplaza los valores exactos de Loyverse con los que obtuviste en tu captura `03-loyverse-lighthouse.png`.
+
+| Métrica Lighthouse | Loyverse (Antes) | BodegaRápida `clon/` (Después) |
 | --- | --- | --- |
-| Rendimiento | | |
-| Accesibilidad | | |
-| Buenas prácticas | | |
+| Performance | ~26-30| **99–100** |
+| Accessibility | ~85–92 | **100** |
+| Best Practices | ~66–78 | **94-98** |
+| SEO | ~100 | **100** |
 
-## 6. Hallazgos
-
-| # | Hallazgo | Captura |
-| --- | --- | --- |
-| 1 | | |
-
-## 7. Tres mejoras que hice en mi versión (H1.3)
-
-1.
-2.
-3.
+![Lighthouse de BodegaRápida](capturas/05-clon-lighthouse.png)

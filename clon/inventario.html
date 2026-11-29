@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Catálogo de inventario de BodegaRápida POS con búsqueda instantánea por código y nombre.">
+    <title>Inventario · BodegaRápida</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html">
+            <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+                <rect width="28" height="28" rx="6" fill="#c84b31"></rect>
+                <rect x="5" y="7" width="3" height="14" fill="#ffffff"></rect>
+                <rect x="10" y="7" width="2" height="14" fill="#ffffff"></rect>
+                <rect x="14" y="7" width="4" height="14" fill="#ffffff"></rect>
+                <rect x="20" y="7" width="3" height="14" fill="#ffffff"></rect>
+            </svg>
+            <span>BodegaRápida POS</span>
+        </a>
+        <nav class="nav" aria-label="Navegación principal">
+            <a href="index.html">Caja</a>
+            <a href="inventario.html" aria-current="page">Inventario</a>
+            <a href="ventas.html">Ventas</a>
+        </nav>
+    </header>
+
+    <main class="page-wrap">
+        <section class="panel">
+            <h1 style="margin-bottom: 12px;">Catálogo de bodega</h1>
+            <div class="scanner-bar">
+                <label for="inv-search" style="position:absolute;left:-9999px;">Buscar por código o nombre</label>
+                <input id="inv-search" class="input" type="search" placeholder="Buscar por código EAN-13 o nombre...">
+                <label for="inv-cat" style="position:absolute;left:-9999px;">Categoría</label>
+                <select id="inv-cat" class="input" style="max-width: 220px;">
+                    <option value="Todas">Todas las categorías</option>
+                    <option value="Víveres">Víveres</option>
+                    <option value="Bebidas">Bebidas</option>
+                    <option value="Lácteos">Lácteos</option>
+                    <option value="Limpieza">Limpieza</option>
+                    <option value="Snacks">Snacks</option>
+                </select>
+            </div>
+            <div id="inv-count" class="status-pill"></div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inv-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js" defer></script>
+</body>
+
+</html>
