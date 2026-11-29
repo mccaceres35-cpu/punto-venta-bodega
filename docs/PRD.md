@@ -57,7 +57,9 @@ erDiagram
     int cantidad
     decimal subtotal_usd
   }
-  ## 7. Requisitos no funcionales
+```
+
+## 7. Requisitos no funcionales
 
 - Responsive, móvil y tablet primero (375 px y 1280 px), con botones táctiles amplios para operación rápida en caja.
 - Lighthouse ≥ 90 en Accesibilidad y Buenas prácticas.
