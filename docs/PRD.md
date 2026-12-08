@@ -24,40 +24,61 @@ Las bodegas de barrio registran ventas en cuadernos o calculadoras, lo que gener
 - **Backend:** Node.js + PostgreSQL (Docker).
 - **Tabla Hash por código de barras:** al iniciar la caja, el catálogo activo se indexa en memoria en una estructura `Map<string, Producto>` usando el código EAN-13 como clave. Esto garantiza búsquedas en tiempo constante promedio $O(1)$ sin consultar la base de datos en cada escaneo.
 
-## 6. Modelo de datos inicial
+## 6. Modelo entidad-relación
 
 ```mermaid
 erDiagram
-  CATEGORIA ||--o{ PRODUCTO : agrupa
-  PRODUCTO ||--o{ DETALLE_VENTA : compone
-  VENTA ||--|{ DETALLE_VENTA : contiene
+  categories ||--o{ products : agrupa
+  suppliers ||--o{ products : suministra
+  sales ||--|{ sale_items : contiene
+  products ||--o{ sale_items : integra
 
-  CATEGORIA {
+  categories {
     int id PK
-    string nombre
+    text name UK
+    text description
+    timestamptz created_at
   }
-  PRODUCTO {
+  suppliers {
     int id PK
-    string codigo_barras UK
-    string nombre
-    decimal precio_usd
+    text name
+    text phone
+    text email
+    timestamptz created_at
+  }
+  products {
+    int id PK
+    text barcode UK
+    text name
+    numeric price_usd
     int stock
-    int categoria_id FK
+    int category_id FK
+    int supplier_id FK
+    timestamptz created_at
+    timestamptz updated_at
   }
-  VENTA {
+  sales {
     int id PK
-    timestamp fecha
-    decimal total_usd
-    string metodo_pago
+    timestamptz sold_at
+    numeric total_usd
+    text payment_method
+    text status
   }
-  DETALLE_VENTA {
+  sale_items {
     int id PK
-    int venta_id FK
-    int producto_id FK
-    int cantidad
-    decimal subtotal_usd
+    int sale_id FK
+    int product_id FK
+    int quantity
+    numeric unit_price_usd
+    numeric subtotal_usd
   }
 ```
+
+- **`categories`** (`1:N` con `products`): clasifica el catálogo de la bodega (bebidas, víveres, charcutería, etc.) con nombre único (`UK`).
+- **`suppliers`** (`1:N` con `products`): registra los distribuidores y proveedores que abastecen el inventario.
+- **`products`**: almacena el inventario con código de barras único (`barcode UK`, usado también como clave de la tabla hash en memoria $O(1)$), precio actual en USD, stock disponible y claves foráneas hacia `categories` y `suppliers`.
+- **`sales`**: guarda la cabecera de cada cobro realizado en caja (`sold_at`, `total_usd`, `payment_method`, `status`).
+- **`sale_items`** (tabla puente que resuelve la relación **`N:M`** entre `sales` y `products`): una venta incluye uno o más productos y un mismo producto puede venderse en múltiples ventas. Registra `quantity`, `unit_price_usd` (precio histórico congelado al momento de la venta) y `subtotal_usd`.
 
 ## 7. Requisitos no funcionales
 
