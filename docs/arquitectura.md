@@ -14,13 +14,13 @@ modelo, SQL, API y pantalla.
 ```
 src/
 ├── products/                  ← Catálogo de inventario, códigos EAN-13, precios y stock
-│   ├── product.model.ts       tipos y validación Zod (Product, Category, Supplier)
+│   ├── products.model.ts      interfaces TypeScript + validación Zod (Product, Category, Supplier)
 │   ├── product.repository.ts  SQL parametrizado sobre products, categories y suppliers (H5.1+)
 │   ├── product.routes.ts      endpoints REST /api/products (H5.1+)
 │   ├── product.api.ts         cliente HTTP del frontend para catálogo (H5.1+)
 │   └── product.view.ts        pantalla táctil de inventario (H5.1+)
 ├── sales/                     ← Caja registradora, ticket en vivo, cobros y cierre diario
-│   ├── sale.model.ts          tipos y validación Zod (Sale, SaleItem, PaymentMethod)
+│   ├── sales.model.ts         interfaces TypeScript + validación Zod (Sale, SaleItem, DailyCloseSummary)
 │   ├── sale.repository.ts     SQL parametrizado sobre sales y sale_items (H5.1+)
 │   ├── sale.routes.ts         endpoints REST /api/sales (H5.1+)
 │   ├── sale.api.ts            cliente HTTP del frontend para caja (H5.1+)
